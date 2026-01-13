@@ -41,7 +41,8 @@ class ResourceLoader:
             language: Language code for localized resources
         """
         if resources_dir is None:
-            resources_dir = Path(__file__).parents[2] / "resources"
+            # Go from src/rf4_assistant/resources/loader.py to project root/resources
+            resources_dir = Path(__file__).parents[3] / "resources"
         
         self.resources_dir = Path(resources_dir)
         self.language = language

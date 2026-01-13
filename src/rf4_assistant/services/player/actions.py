@@ -238,20 +238,24 @@ class PlayerActions:
         logger.debug("Cast completed")
     
     def reel(self, speed: int = 3) -> None:
-        """Start reeling.
+        """Perform one reel action (scroll up while left mouse held).
+        
+        Note: Call start_reel() first to hold left mouse button.
         
         Args:
             speed: Reel speed (1-5 scroll clicks)
         """
-        logger.debug(f"Reeling at speed {speed}")
-        
-        # Hold right mouse button and scroll
-        self.hold_mouse("right")
+        # Just scroll - assumes left mouse is already held
         self.scroll(speed, direction="up")
+    
+    def start_reel(self) -> None:
+        """Start reeling by holding left mouse button."""
+        self.hold_mouse("left")  # RF4 uses LEFT mouse for reeling!
+        logger.debug("Started reeling (left mouse held)")
     
     def stop_reel(self) -> None:
         """Stop reeling."""
-        self.release_mouse("right")
+        self.release_mouse("left")  # Release left mouse
         logger.debug("Stopped reeling")
     
     def hook(self) -> None:

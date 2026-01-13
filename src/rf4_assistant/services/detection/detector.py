@@ -64,6 +64,20 @@ COORD_OFFSETS = {
         "float_camera": (880, 834),
         "bait_icon": (35, 31),
     },
+    "1920x1200": {
+        # Adjusted from 1920x1080 with Y offset (+120 for most bottom elements)
+        "friction_brake_very_high": (662, 1172),
+        "friction_brake_high": (619, 1172),
+        "friction_brake_medium": (577, 1172),
+        "friction_brake_low": (556, 1172),
+        "fish_icon": (549, 1144),
+        "clip_icon": (1202, 1144),
+        "spool_icon": (1237, 1144),
+        "reel_burning_icon": (1271, 1143),
+        "snag_icon": (1307, 1129),
+        "float_camera": (880, 954),
+        "bait_icon": (35, 31),
+    },
     "2560x1440": {
         "friction_brake_very_high": (982, 1412),
         "friction_brake_high": (939, 1412),

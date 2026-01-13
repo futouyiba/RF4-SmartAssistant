@@ -347,38 +347,44 @@ class FishingBot:
         """
         fight_start = time.time()
         
-        while self.running:
-            # Check if fish is caught (keep dialog shown)
-            if self._detection and self._detection.is_fish_captured():
-                logger.debug(f"Fish fight duration: {time.time() - fight_start:.1f}s")
-                return "landed"
-            
-            # Check for tackle broken
-            if self._detection and self._detection.is_tackle_broken():
-                return "broken"
-            
-            # Reeling action
-            if self._player:
-                self._player.reel()
+        # Start reeling (hold right mouse)
+        if self._player:
+            self._player.start_reel()
+        
+        try:
+            while self.running:
+                # Check if fish is caught (keep dialog shown)
+                if self._detection and self._detection.is_fish_captured():
+                    logger.info(f"Fish caught! Fight duration: {time.time() - fight_start:.1f}s")
+                    return "landed"
                 
-                # Auto friction brake
-                if self.config.auto_friction_brake:
-                    if self._detection.is_friction_brake_high():
-                        self._player.scroll(2, "down")
-            
-            # Check for fish still hooked
-            if self._detection and not self._detection.is_fish_hooked():
-                # Fish escaped
+                # Check for tackle broken
+                if self._detection and self._detection.is_tackle_broken():
+                    logger.warning("Tackle broken!")
+                    return "broken"
+                
+                # Continuous reeling action (scroll up)
                 if self._player:
-                    self._player.stop_reel()
-                return "escaped"
-            
-            time.sleep(0.1)
-            
-            # Safety timeout (5 minutes max fight)
-            if time.time() - fight_start > 300:
-                logger.warning("Fight timeout!")
-                return "escaped"
+                    self._player.reel(speed=3)
+                    
+                    # Auto friction brake - DECREASE when too high
+                    if self.config.auto_friction_brake and self._detection:
+                        if self._detection.is_friction_brake_high() or self._detection.is_reel_burning():
+                            # Scroll DOWN to decrease friction brake
+                            self._player.scroll(2, "down")
+                            time.sleep(0.1)
+                
+                time.sleep(0.15)  # Small delay between reel actions
+                
+                # Safety timeout (5 minutes max fight)
+                if time.time() - fight_start > 300:
+                    logger.warning("Fight timeout!")
+                    return "escaped"
+        
+        finally:
+            # Always stop reeling when done
+            if self._player:
+                self._player.stop_reel()
         
         return "escaped"
     

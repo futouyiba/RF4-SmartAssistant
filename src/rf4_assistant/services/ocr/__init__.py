@@ -5,6 +5,7 @@ from rf4_assistant.services.ocr.engine import (
     create_ocr_service,
     recognize_text,
     ALLOWLISTS,
+    HAS_OCR as OCR_AVAILABLE,
 )
 from rf4_assistant.services.ocr.parser import (
     parse_weight,
@@ -23,6 +24,7 @@ __all__ = [
     "create_ocr_service",
     "recognize_text",
     "ALLOWLISTS",
+    "OCR_AVAILABLE",
     "parse_weight",
     "parse_time",
     "parse_temperature",
@@ -33,3 +35,4 @@ __all__ = [
     "TemperatureParser",
     "WeatherParser",
 ]
+
