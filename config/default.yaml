@@ -1,0 +1,28 @@
+﻿# RF4 Smart Assistant - Default Configuration
+# Copy to user.yaml and customize as needed
+
+profile_name: default
+
+bot:
+  cast_power: 100           # 0-100, casting power percentage
+  retrieval_timeout: 60     # seconds to wait for retrieval
+  bite_window: 120          # seconds to wait for bite
+  auto_friction_brake: false
+  coffee: false             # auto drink coffee during fights
+  refill: false             # auto refill energy with tea
+  tag_only: false           # release all fish after tagging
+  click_lock: false         # use Windows ClickLock feature
+
+ocr:
+  language: en              # OCR language code
+  use_gpu: false            # use GPU for OCR acceleration
+  confidence_threshold: 0.5 # minimum confidence for OCR results
+
+data:
+  auto_save: true           # automatically save catches to database
+  database_path: data/databases/catches.db
+
+display:
+  theme: blue               # blue, green, dark-blue
+  appearance_mode: dark     # dark, light, system
+  font_size: 14
